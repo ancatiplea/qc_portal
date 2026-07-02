@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QC Portal - Premier Pro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #e5efe5;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            display: flex;
+        }
+
+        /* MENIUL din stânga */
+        .sidebar {
+            width: 250px;
+            background-color: #0a2f24;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .sidebar h2 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #ffffff33;
+        }
+        .sidebar a {
+            display: block;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px 15px;
+            margin-bottom: 5px;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        .sidebar a:hover {
+            background-color: #bcf9e5;
+        }
+
+        /* CONȚINUTUL principal */
+        .main {
+            flex: 1;
+            padding: 40px;
+        }
+        .main h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+            color:#0d3b2e;
+        }
+        .main p {
+            font-size: 20px;
+            color:#0d3b2e;
+        }
+    </style>
+</head>
+<body>
+    <div id="loginPage" style="position:fixed;top:0;left:0;width:100%;height:100%;background:#0d3b2e;display:flex;align-items:center;justify-content:center;z-index:9999;">
+  <div style="background:white;padding:40px;border-radius:12px;text-align:center;width:300px;">
+    <h2 style="color:#0d3b2e;margin-bottom:20px;">🔐 QC Portal</h2>
+    <input type="password" id="passwordInput" placeholder="Parola" style="width:100%;padding:10px;margin-bottom:15px;border:2px solid #ccc;border-radius:6px;font-size:16px;">
+    <button onclick="checkPassword()" style="width:100%;padding:10px;background:#0d3b2e;color:white;border:none;border-radius:6px;font-size:16px;cursor:pointer;">Intră</button>
+    <p id="errorMsg" style="color:red;margin-top:10px;display:none;">Parola greșită!</p>
+  </div>
+</div>
+<div id="mainContent" style="display:none;">
+    <div class="sidebar">
+        <h2>📋 QC Portal</h2>
+        <a href="#">🏠 Dashboard</a>
+        <a href="#">📊 Teste Automate</a>
+        <a href="#">📄 Rapoarte</a>
+        <a href="#">📚 Documentație</a>
+        <a href="#">🎓 Onboarding</a>
+        <a href="#">⚙️ Setări</a>
+    </div>
+    <div class="main">
+        <h1>Dashboard</h1>
+        <p>Bună ziua! Portalul funcționează.</p>
+    </div>
+</div>
+<script>
+function checkPassword() {
+  var pass = document.getElementById('passwordInput').value;
+  if (pass === 'ppds2025') {
+    document.getElementById('loginPage').style.display = 'none';
+    document.getElementById('mainContent').style.display = 'flex';
+  } else {
+    document.getElementById('errorMsg').style.display = 'block';
+  }
+}
+</script>
+</body>
+</html>
